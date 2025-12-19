@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Repair System</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #012b56;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .header-bg {
+            background-color: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background-color 0.4s, border-bottom 0.4s, box-shadow 0.4s;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1030;
+        }
+
+        .header-bg.scrolled {
+            background-color: #0d1b2a;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-bg .navbar-brand,
+        .header-bg .nav-link {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .header-bg .nav-link:hover {
+            color: #ffd700;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #16acdd, #2503e6);
+            border: none;
+            box-shadow: 0 4px 12px rgba(222, 3, 230, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0d79e6, #3fa9f5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(13, 121, 230, 0.4);
+        }
+
+        .btn-dark {
+            background: linear-gradient(135deg, #0d79e6, #177fe8);
+            border: none;
+            box-shadow: 0 4px 12px rgba(13, 121, 230, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-dark:hover {
+            background: linear-gradient(135deg, #000, #343a40);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            color: #212529;
+            background: #f1f3f5;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 5rem;
+            background-image: url(unnamed.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.30);
+            /* reduced darkness */
+            backdrop-filter: blur(2px);
+            /* optional subtle blur */
+            z-index: 1;
+        }
+
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            /* ensures text is above overlay */
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #f1f1f1;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Cards */
+        .card {
+            border-radius: 1rem;
+            border: none;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Feature Icons */
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #d4e209, #e9561d);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .icon-circle {
+            background: linear-gradient(135deg, #10ba8f, #3fa9f5);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        }
+
+        /* Login & Register Pages */
+        .login-card,
+        .register-card {
+            max-width: 460px;
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: 1.2rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        .footer-bg {
+            background: #0d1b2a;
+            color: #ffffff;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .footer-bg a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-bg a:hover {
+            color: #ffd700;
+        }
+
+        /* Why Choose EverWatch Section */
+        .why-choose {
+            background: #fff;
+            padding: 5rem 2rem;
+        }
+
+        .why-choose h3 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0909b2;
+            margin-bottom: 1rem;
+        }
+
+        .why-choose p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 3rem;
+        }
+
+        /* Premium Card Styling */
+        .feature-card {
+            background: #fff;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #0b72e7;
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Icon Circle */
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #f07a05;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #0B0C10;
+            background: #f9f9f9;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .icon-circle {
+            background: #0b72e7;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Card Headings */
+        .feature-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0B0C10;
+            margin-bottom: 1rem;
+        }
+
+        /* Card Text */
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+
+        /* Services Section - Light Theme */
+        .services-section {
+            background: #ffffff;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0B0C10;
+            /* deep navy */
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .services-section h2::after {
+            content: "";
+            width: 80px;
+            height: 4px;
+            background: #cacf29;
+            /* gold accent */
+            display: block;
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Service Card */
+        .service-card {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #0b72e7;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Icon Circle */
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: #f9f9f9;
+            border: 2px solid #f07a05;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            color: #0B0C10;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: #D4AF37;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Service Title */
+        .service-card h5 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #0B0C10;
+        }
+
+        /* Service Description */
+        .service-card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Button inside card */
+        .service-card a {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .service-card a:hover {
+            background: #D4AF37;
+            color: #fff;
+        }
+
+        .container.py-5 h3 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0909b2;
+            margin-bottom: 1rem;
+            text-align: center;
+            /* optional */
+            position: relative;
+        }
+
+        /* Who We Are Section */
+        .lh-lg {
+            line-height: 1.8;
+        }
+
+        .rounded-4 {
+            border-radius: 1rem !important;
+        }
+
+        .custom-img {
+            max-width: 90%;
+            height: auto;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 2rem !important;
+                text-align: center;
+            }
+
+            .card h4 {
+                font-size: 1.5rem;
+            }
+
+            .card p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Application Container -->
+    <div id="app"></div>
+
+    <!-- Bootstrap & Font Awesome JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const app = document.getElementById('app');
+
+        // Placeholder for user state since there's no backend
+        let currentUser = null;
+        let userRole = null;
+
+        const showMessage = (msg, isError = false) => {
+            // Placeholder for a custom message box
+            const message = isError ? "Error: " + msg : "Success: " + msg;
+            console.log(message);
+            // This is where you would implement a custom modal or message box
+            // For now, it just logs to the console
+        };
+
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('.header-bg');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const footer = `
+            <footer class="footer-bg">
+                <div class="container text-center text-md-start">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <h5 class="text-uppercase fw-bold mb-3">EverWatch</h5>
+                            <p class="mb-1">Precision, trust, and craftsmanship that last forever</p>
+                        </div>
+                        <div class="col-md-2 mb-3 mb-md-0">
+                            <h6 class="text-uppercase fw-bold mb-3">Quick Links</h6>
+                            <ul class="list-unstyled">
+                                <li><a href="#" onclick="showPage('services')">Services</a></li>
+                                <li><a href="#" onclick="showPage('track_repair')">Track Repair</a></li>
+                                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <h6 class="text-uppercase fw-bold mb-3">Contact</h6>
+                            <p class="mb-1"><i class="fas fa-home me-2"></i> New York ,USA</p>
+                            <p class="mb-1"><a href="mailto:info@timekeepers.com" class="text-decoration-none text-white"><i class="fas fa-envelope me-2"></i> info@timekeepers.com</a></p>
+                            <p class="mb-1"> <a href="tel:12121234567" class="text-decoration-none text-white"><i class="fas fa-phone me-2"></i>1-212-1234567</a></p>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="text-uppercase fw-bold mb-3">Follow Us</h6>
+                            <a href="https://www.facebook.com" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                            <a href="https://www.twitter.com" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                            <a href="https://www.instagram.com" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                            <a href="https://www.linkedin.com" class="text-white"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        </div>
+                    </div>
+                    <hr class="my-3 text-white-50">
+                    <div class="text-center text-muted">
+                        © 2025 TimeKeepers. All Rights Reserved.
+                    </div>
+                </div>
+            </footer>
+        `;
+
+        const pages = {
+            'home': `
+                <header class="header-bg py-3">
+                    <nav class="container d-flex justify-content-between align-items-center">
+                        <h1 class="h3 mb-0 fw-bold navbar-brand">EverWatch</h1>
+                        <div>
+                            <button class="btn btn-link nav-link mx-2 d-none d-md-inline-block" onclick="showPage('services')">Services</button>
+                            <button class="btn btn-link nav-link mx-2 d-none d-md-inline-block" onclick="showPage('track_repair')">Track Repair</button>
+                            <button class="btn btn-link nav-link mx-2 d-none d-md-inline-block" onclick="showPage('contact')">Contact</button>
+                            <button class="btn btn-primary rounded-pill px-4" onclick="showPage('login')">Login</button>
+                        </div>
+                    </nav>
+                </header>
+                <main>
+                    <div class="hero">
+                <div class="hero-overlay"></div>
+                <div class="container text-center">
+        <h1>Where every second is preserved with perfection</h1>
+        <br>
+        <p class="mt-3">Your watch deserves more than repair — it deserves perfection.<br>
+EverWatch blends trust, skill, and innovation in every service.</p>
+        <div class="mt-4">
+            <button class="btn btn-primary btn-lg rounded-pill mx-2" onclick="showPage('repair_request')">
+                <i class="fas fa-hammer me-2"></i> Submit Repair Request
+            </button>
+            <button class="btn btn-light btn-lg rounded-pill mx-2 text-dark" onclick="showPage('track_repair')">
+                <i class="fas fa-search me-2"></i> Track Your Repair
+            </button>
+        </div>
+    </div>
+</div>
+
+
+    <section class="why-choose">
+    <div class="container">
+    <h3 class="text-center display-6 fw-bold">Why Choose EverWatch?</h3>
+    <p class="text-center text-muted">Because your watch deserves nothing less than excellence.</p>
+
+    <div class="row text-center mt-5 g-4">
+      
+      <!-- Expert Craftsmen -->
+      <div class="col-md-4">
+        <div class="card p-4 h-100 shadow-sm rounded-4 feature-card">
+          <div class="icon-circle mb-3 mx-auto">
+            <i class="fas fa-gem fa-2x"></i>
+          </div>
+          <h4 class="h5 fw-bold">Expert Craftsmen</h4>
+          <p class="text-muted">Our certified watchmakers bring decades of expertise, treating every timepiece like a masterpiece — from luxury Swiss icons to treasured heirlooms.</p>
+        </div>
+      </div>
+
+      <!-- Guaranteed Quality -->
+      <div class="col-md-4">
+        <div class="card p-4 h-100 shadow-sm rounded-4 feature-card">
+          <div class="icon-circle mb-3 mx-auto">
+            <i class="fas fa-award fa-2x"></i>
+          </div>
+          <h4 class="h5 fw-bold">Guaranteed Quality</h4>
+          <p class="text-muted">Every repair is backed by a warranty and our promise of perfection, ensuring your watch runs flawlessly and looks its very best.</p>
+        </div>
+      </div>
+
+      <!-- Real-time Tracking -->
+      <div class="col-md-4">
+        <div class="card p-4 h-100 shadow-sm rounded-4 feature-card">
+          <div class="icon-circle mb-3 mx-auto">
+            <i class="fas fa-stopwatch fa-2x"></i>
+          </div>
+          <h4 class="h5 fw-bold">Real-time Tracking</h4>
+          <p class="text-muted">Track your repair step by step with live updates and instant notifications, so you’re always in the loop.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+                   <section class="container py-5">
+  <h3 class="text-center display-6 fw-bold mb-5">Who We Are</h3>
+  <div class="row align-items-center g-5">
+    
+    <!-- Text Section -->
+    <div class="col-lg-6 order-2 order-lg-1">
+      <div class="card p-5 shadow-sm border-0 rounded-4 h-100">
+        <h4 class="fw-bold mb-4">A Legacy of Precision</h4>
+        <p class="text-muted lh-lg mb-0">
+          At EverWatch, we believe every timepiece tells a story worth preserving.
+          From luxury Swiss brands to treasured family heirlooms, our expert watchmakers 
+          care for each watch with <strong>precision</strong>, skill, and respect.
+        </p>
+        <p class="text-muted lh-lg mt-3 mb-0">
+          We don’t just repair watches — we bring memories back to life and keep your 
+          moments ticking with perfection. With a promise of <strong>trust</strong>, 
+          <strong>transparency</strong>, and <strong>craftsmanship</strong>, EverWatch 
+          is the name watch owners rely on when only the best will do.
+        </p>
+      </div>
+    </div>
+
+    <!-- Image Section -->
+    <div class="col-lg-6 order-1 order-lg-2 text-center">
+      <img src="1.png" 
+           class="img-fluid rounded-4 shadow-sm custom-img" 
+           alt="Professional watchmaker at work">
+    </div>
+  </div>
+</section>
+
+
+                    <section class="container py-5">
+                        <h3 class="text-center display-6 fw-bold">Brands We Service</h3>
+                        <p class="text-center text-muted">We have extensive experience with a wide range of luxury and vintage timepieces.</p>
+                        <div class="row justify-content-center align-items-center mt-5 g-4">
+                            <div class="col-4 col-md-2 text-center"><img src="https://placehold.co/100x50/ffffff/000000?text=Brand+Logo" class="img-fluid" alt="Brand Logo"></div>
+                            <div class="col-4 col-md-2 text-center"><img src="https://placehold.co/100x50/ffffff/000000?text=Brand+Logo" class="img-fluid" alt="Brand Logo"></div>
+                            <div class="col-4 col-md-2 text-center"><img src="https://placehold.co/100x50/ffffff/000000?text=Brand+Logo" class="img-fluid" alt="Brand Logo"></div>
+                            <div class="col-4 col-md-2 text-center"><img src="https://placehold.co/100x50/ffffff/000000?text=Brand+Logo" class="img-fluid" alt="Brand Logo"></div>
+                            <div class="col-4 col-md-2 text-center"><img src="https://placehold.co/100x50/ffffff/000000?text=Brand+Logo" class="img-fluid" alt="Brand Logo"></div>
+                            <div class="col-4 col-md-2 text-center"><img src="https://placehold.co/100x50/ffffff/000000?text=Brand+Logo" class="img-fluid" alt="Brand Logo"></div>
+                        </div>
+                    </section>
+                </main>
+                ${footer}
+            `,
+            'login': `
+                <div class="d-flex flex-column min-vh-100">
+                    <div class="flex-grow-1 d-flex justify-content-center align-items-center p-3">
+                        <div class="card p-4 shadow-lg login-card">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-cog fa-3x mb-3 text-dark"></i>
+                                <h3 class="h4 fw-bold">Watch Repair System</h3>
+                                <p class="text-muted">Sign in to manage your watch repairs</p>
+                            </div>
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control rounded-pill" id="email" name="email" placeholder="Enter your email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control rounded-pill" id="password" name="password" placeholder="Enter your password" required>
+                                </div>
+                                <button type="submit" class="btn btn-dark w-100 rounded-pill">Sign In</button>
+                            </form>
+                            <div class="text-center mt-4">
+                                <p class="mb-0 text-muted">Don't have an account? 
+                                    <a href="#" onclick="showPage('register')">Register here</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    ${footer}
+                </div>
+            `,
+
+            'register': `
+            <div class="d-flex flex-column min-vh-100">
+                <div class="flex-grow-1 d-flex justify-content-center align-items-center p-3">
+                    <div class="card p-4 shadow-lg register-card">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-plus fa-3x mb-3 text-dark"></i>
+                            <h3 class="h4 fw-bold">Create Your Account</h3>
+                            <p class="text-muted">Join us to manage your watch repairs seamlessly.</p>
+                        </div>
+                        <form id="registerForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" id="password" name="password" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirm_password" class="form-label">Confirm Password</label>
+                                <input type="password" id="confirm_password" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phoneNumber" class="form-label">Phone Number</label>
+                                <input type="text" id="phoneNumber" name="phoneNumber" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="role" class="form-label">Register As</label>
+                                <select id="role" name="role" class="form-control" required>
+                                    <option value="customer">Customer</option>
+                                    <option value="technician">Technician</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Register</button>
+                        </form>
+                        <div class="text-center mt-4">
+                            <p class="mb-0 text-muted">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'repair_request': `
+            <div class="d-flex flex-column min-vh-100">
+                 <div class="container my-5 flex-grow-1">
+                    <button class="btn btn-secondary rounded-pill mb-4" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button>
+                    <div class="card p-4">
+                        <h4 class="card-title fw-bold">Submit a Repair Request</h4>
+                        <p class="text-muted">Fill out the form below to submit your watch for repair. We'll contact you within 24 hours to confirm receipt and provide an initial assessment.</p>
+                        <form id="repairForm" class="mt-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="brand" class="form-label fw-bold">Watch Brand</label>
+                                    <input type="text" class="form-control rounded-pill" id="brand" name="brand" placeholder="e.g., Rolex, Omega, Seiko" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="model" class="form-label fw-bold">Watch Model</label>
+                                    <input type="text" class="form-control rounded-pill" id="model" name="model" placeholder="e.g., Submariner, Speedmaster" required>
+                                </div>
+                            </div>
+                            <div class="mb-3 mt-3">
+                                <label for="issue" class="form-label fw-bold">Issue Description</label>
+                                <textarea class="form-control rounded-3" id="issue" name="issue" rows="3" placeholder="Please describe the issue with your watch in detail..." required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label fw-bold">Phone Number</label>
+                                <input type="tel" class="form-control rounded-pill" id="phone" name="phone" placeholder="+1 (555) 123-4567" required>
+                            </div>
+                            <div class="mb-4">
+                                <p class="form-label fw-bold">Preferred Contact Method</p>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="contactMethod" id="contactEmail" value="Email" checked>
+                                    <label class="form-check-label" for="contactEmail">Email</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="contactMethod" id="contactPhone" value="Phone">
+                                    <label class="form-check-label" for="contactPhone">Phone</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="contactMethod" id="contactText" value="Text Message">
+                                    <label class="form-check-label" for="contactText">Text Message</label>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-light rounded-3 mb-4">
+                                <h6 class="fw-bold">What happens next?</h6>
+                                <ol class="small text-muted mb-0">
+                                    <li>We'll send you a confirmation email with your request number</li>
+                                    <li>Schedule a time to drop off your watch at our location</li>
+                                    <li>Receive an initial assessment and cost estimate within 24-48 hours</li>
+                                    <li>Track your repair progress online through this portal</li>
+                                </ol>
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100 rounded-pill">Submit Repair Request</button>
+                        </form>
+                    </div>
+                </div>
+                ${footer}
+            `,
+            'track_repair': `
+            <div class="d-flex flex-column min-vh-100">
+                <div class="container my-5 flex-grow-1">
+                    <button class="btn btn-secondary rounded-pill mb-4" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button>
+                    <div class="card p-4">
+                        <h4 class="card-title fw-bold">Track Your Repair</h4>
+                        <p class="text-muted">Enter your repair job number to check the status of your watch.</p>
+                        <form id="trackForm" class="mt-4">
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control rounded-pill-start" placeholder="Enter Reference ID" aria-label="Job ID" required>
+                                <button class="btn btn-primary rounded-pill-end" type="submit">Track</button>
+                            </div>
+                        </form>
+                        <div id="trackingResult" class="mt-4" style="display:none;">
+                            <!-- Placeholder for tracking results -->
+                            <p class="text-center text-muted">Tracking results will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+                ${footer}
+            `,
+            'services': `
+                <div class="container my-5">
+                    <button class="btn btn-secondary rounded-pill mb-4" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button>
+                    <div class="card p-4">
+                        <h4 class="card-title fw-bold">Our Professional Services</h4>
+                        <p class="text-muted">We offer a full range of professional watch repair and restoration services, carried out by our team of expert watchmakers.</p>
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-4">
+                            <div class="col service-card-wrapper">
+                                <div class="card service-card p-4">
+                                    <div class="card-body">
+                                        <i class="fas fa-tools service-icon mb-3"></i>
+                                        <h5 class="fw-bold">Full Movement Service</h5>
+                                        <p class="text-muted mb-0">Complete disassembly, cleaning, oiling, and regulation of the watch movement to ensure optimal performance and longevity.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col service-card-wrapper">
+                                <div class="card service-card p-4">
+                                    <div class="card-body">
+                                        <i class="fas fa-battery-half service-icon mb-3"></i>
+                                        <h5 class="fw-bold">Battery & Resealing</h5>
+                                        <p class="text-muted mb-0">Professional battery replacement for quartz watches, followed by a pressure test to guarantee water resistance.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col service-card-wrapper">
+                                <div class="card service-card p-4">
+                                    <div class="card-body">
+                                        <i class="fas fa-gem service-icon mb-3"></i>
+                                        <h5 class="fw-bold">Crystal Replacement</h5>
+                                        <p class="text-muted mb-0">Replacement of scratched, cracked, or shattered watch crystals with high-quality, factory-spec sapphire or mineral glass.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col service-card-wrapper">
+                                <div class="card service-card p-4">
+                                    <div class="card-body">
+                                        <i class="fas fa-link service-icon mb-3"></i>
+                                        <h5 class="fw-bold">Band & Bracelet Repair</h5>
+                                        <p class="text-muted mb-0">Expert repair, adjustment, or complete replacement of watch bands, bracelets, and clasps for a perfect and secure fit.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col service-card-wrapper">
+                                <div class="card service-card p-4">
+                                    <div class="card-body">
+                                        <i class="fas fa-history service-icon mb-3"></i>
+                                        <h5 class="fw-bold">Vintage Restoration</h5>
+                                        <p class="text-muted mb-0">Dedicated and specialized services for restoring the functionality and aesthetics of valuable antique and vintage timepieces.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                ${footer}
+            `,
+            'contact': `
+                <div class="container my-5">
+                    <button class="btn btn-secondary rounded-pill mb-4" onclick="showPage('home')"><i class="fas fa-arrow-left me-2"></i>Back to Home</button>
+                    <div class="card p-4">
+                        <h4 class="card-title fw-bold">Contact Us</h4>
+                        <p class="text-muted">Feel free to get in touch with us for a consultation or any inquiries. We are here to help!</p>
+                        <div class="mt-4">
+                            <p class="lead fw-bold mb-1">Our Location</p>
+                            <p>52/41,Nai Basti, Gali No 17, Anand Parbat Indl <br> Delhi <br>110005 </p>
+                            <p class="lead fw-bold mb-1">Phone</p>
+                            <p>+91 1125762912</p>
+                            <p class="lead fw-bold mb-1">Email</p>
+                            <p>info@timekeepers.com</p>
+                            <p class="lead fw-bold mb-1">Business Hours</p>
+                            <p>Mon - Fri: 9:00 AM - 6:00 PM
+                            <br>Sat: 10:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                ${footer}
+            `
+        };
+
+        function showPage(pageName) {
+            app.innerHTML = pages[pageName] || pages.home;
+            window.scrollTo(0, 0);
+
+            // Reattach event listeners since the HTML is re-rendered
+            if (pageName === 'login') {
+                document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            } else if (pageName === 'register') {
+                document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            } else if (pageName === 'repair_request') {
+                document.getElementById('repairForm').addEventListener('submit', handleRepairRequest);
+            } else if (pageName === 'track_repair') {
+                document.getElementById('trackForm').addEventListener('submit', handleTrackRepair);
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            console.log("Login form submitted. (Placeholder)");
+            showMessage("Login functionality will be added later.");
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            console.log("Register form submitted. (Placeholder)");
+            showMessage("Registration functionality will be added later.");
+        }
+
+        function handleRepairRequest(e) {
+            e.preventDefault();
+            console.log("Repair request form submitted. (Placeholder)");
+            showMessage("Repair request functionality will be added later.");
+        }
+
+        function handleTrackRepair(e) {
+            e.preventDefault();
+            console.log("Track repair form submitted. (Placeholder)");
+            showMessage("Track repair functionality will be added later.");
+            document.getElementById('trackingResult').style.display = 'block';
+        }
+
+        window.onload = function () {
+            showPage('home');
+        };
+    </script>
+</body>
+
+</html>

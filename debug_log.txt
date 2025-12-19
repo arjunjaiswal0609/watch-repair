@@ -1,0 +1,5 @@
+Output: {"success":true,"message":"Registration successful!"}
+Output: {"success":true,"message":"Registration successful!"}
+Output: {"success":true,"message":"Registration successful!"}
+Output: {"success":true,"message":"Registration successful!"}
+Output: {"success":true,"message":"Registration successful!"}

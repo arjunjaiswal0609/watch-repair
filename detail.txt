@@ -1,0 +1,24 @@
+Frontend --
+html
+css
+js
+
+mircosoft sql server management studio 21 - download
+server connect --> using system name
+
+if not able to connect ---> service.msc (in windows+R)
+and start the SQL if not running
+
+create database ->
+	1.create required tables ->
+		1.1 Users
+		1.2 Customers
+		1.3 Repiar_jobs
+		1.4 Technician
+		1.5 Inventry
+		1.6 Job_parts
+
+db_connect.php --> to test whether the php and sql server is connectly working or not
+	Mircosoft ODBC driver
+
+
